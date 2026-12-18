@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisakye Digital Marketplace</title>
+
+<style>
+:root {
+  --blue: #0b7407;
+  --orange: #ff7900;
+  --light: #fbf3fb;
+  --dark: #1b60d6;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--light);
+  color: var(--dark);
+}
+
+header {
+  background: var(--orange);
+  color: white;
+  padding: 17px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  max-width: 550px;
+}
+
+.search input {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 6px 0 0 6px;
+  outline: none;
+}
+
+.search button {
+  background: var(--orange);
+  color: blue;
+  border: none;
+  padding: 13px 20px;
+  cursor: pointer;
+  border-radius: 0 6px 6px 0;
+}
+
+.header-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.header-actions button {
+  background: white;
+  color: orange;
+  border: 5px solid white;
+  padding: 10px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  border-left-color: #dce1e9;
+}
+
+nav {
+  background: white;
+  padding: 14px 5%;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 7px #00000010;
+}
+
+nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: var(--orange);
+}
+
+.hero {
+  margin: 22px 5%;
+  padding: 55px 35px;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(110deg, #073b74, #1264a3, #ff7900);
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 17px;
+  margin-bottom: 22px;
+}
+
+.hero button,
+.primary-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  padding: 20px 5%;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-title h2 {
+  color: var(--blue);
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.category {
+  background: white;
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 3px 12px #00000008;
+  transition: .2s;
+}
+
+.category:hover {
+  transform: translateY(-4px);
+  color: var(--orange);
+}
+
+.category .emoji {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 9px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filters select {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0000000d;
+  transition: .2s;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+}
+
+.product img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: blue
+}
+
+.product-info {
+  padding: 15px;
+}
+
+.product-info h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.price {
+  color: var(--orange);
+  font-weight: bold;
+  font-size: 19px;
+  margin: 8px 0;
+}
+
+.location {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.product-info button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: var(--blue);
+  color: white;
+  cursor: pointer;
+  margin-top: 7px;
+}
+
+.product-info button:hover {
+  background: var(--orange);
+}
+
+.wholesale {
+  background: #fff4e9;
+  border-left: 5px solid var(--orange);
+  padding: 25px;
+  margin: 30px 0;
+  border-radius: 8px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  margin: 25px 0;
+  box-shadow: 0 3px 12px #0000000a;
+}
+
+.panel h2 {
+  color: var(--blue);
+  margin-bottom: 15px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 13px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.form-grid textarea {
+  min-height: 85px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+footer {
+  background: var(--blue);
+  color: white;
+  padding: 35px 5%;
+  margin-top: 35px;
+  text-align: center;
+}
+
+footer p {
+  margin: 8px;
+}
+
+.empty {
+  color: #777;
+  padding: 15px 0;
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    max-width: none;
+  }
+
+  .hero {
+    padding: 35px 20px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+}
+
+/* ADDITIONAL MARKETPLACE FEATURES */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.feature-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px #0000000d;
+  border: 1px solid #edf0f5;
+}
+
+.feature-card h3 {
+  color: #073b74;
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #687386;
+  line-height: 1.6;
+}
+
+.section-space {
+  margin-top: 35px;
+  margin-bottom: 35px;
+}
+
+.secondary-btn {
+  background: #073b74;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.secondary-btn:hover {
+  background: #ff7900;
+}
+
+.outline-btn {
+  background: white;
+  color: #073b74;
+  border: 1px solid #073b74;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.outline-btn:hover {
+  background: #073b74;
+  color: white;
+}
+
+.offer-card {
+  background: linear-gradient(120deg, #073b74, #1264a3);
+  color: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.offer-card h3 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.offer-label {
+  display: inline-block;
+  background: #ff7900;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.wishlist-button {
+  background: #fff0f0 !important;
+  color: #d12e45 !important;
+}
+
+.review {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.review strong {
+  color: #073b74;
+}
+
+.review-stars {
+  color: #f5a623;
+  margin: 7px 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.form-field label {
+  font-weight: bold;
+  color: #073b74;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 12px;
+  border: 1px solid #dce1e9;
+  border-radius: 6px;
+  width: 100%;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid #e7eaf0;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 16px;
+  background: white;
+  color: #073b74;
+  border: none;
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 16px 16px;
+  color: #687386;
+  line-height: 1.6;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+.marketplace-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-box {
+  background: white;
+  padding: 20px;
+  border-radius: 9px;
+  text-align: center;
+  border-bottom: 4px solid #ff7900;
+}
+
+.stat-box h2 {
+  color: #073b74;
+}
+
+.stat-box p {
+  color: #687386;
+  margin-top: 6px;
+}
+
+@media(max-width: 600px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KISAKYE <span>MARKET</span></div>
+
+  <div class="search">
+    <input type="text" id="searchInput"
+      placeholder="Search products, brands and sellers...">
+    <button onclick="renderProducts()">Search</button>
+  </div>
+
+  <div class="header-actions">
+    <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="document.getElementById('sell').scrollIntoView()">Sell</button>
+  </div>
+</header>
+
+
+<nav>
+  <a href="./index.html">Home</a>
+  <a href="index.html#categories">Categories</a>
+  <a href="products.html">Shop</a>
+  <a href="wholesale.html">Wholesale</a>
+  <a href="seller.html">Sell a Product</a>
+  <a href="cart.html">My Cart</a>
+  <a href="orders.html">My Orders</a>
+  <a href="wishlist.html">Wishlist</a>
+  <a href="admin.html">Admin Dashboard</a>
+  <a href="messages.html">💬 Messages</a>
+  <a href="live.html">🔴 Live Shopping</a>
+</nav>
+
+
+<section class="hero" id="home">
+  <h1>Welcome to Kisakye Digital Marketplace</h1>
+  <p>Buy, sell and discover products from trusted sellers.</p>
+  <button onclick="document.getElementById('products').scrollIntoView()">
+    Start Shopping
+  </button>
+</section>
+
+<main class="container">
+
+<section id="categories">
+  <div class="section-title">
+    <h2>Shop by Category</h2>
+  </div>
+
+  <div class="categories">
+    <div class="category" onclick="filterCategory('Electronics')">
+      <span class="emoji">📱</span>Electronics
+    </div>
+    <div class="category" onclick="filterCategory('Fashion')">
+      <span class="emoji">👕</span>Fashion
+    </div>
+    <div class="category" onclick="filterCategory('Home')">
+      <span class="emoji">🛋️</span>Home & Furniture
+    </div>
+    <div class="category" onclick="filterCategory('Vehicles')">
+      <span class="emoji">🚗</span>Vehicles
+    </div>
+    <div class="category" onclick="filterCategory('Agriculture')">
+      <span class="emoji">🌾</span>Agriculture
+    </div>
+    <div class="category" onclick="filterCategory('Beauty')">
+      <span class="emoji">💄</span>Beauty
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="section-title">
+    <h2>Explore Products</h2>
+    <span>Find what you need</span>
+  </div>
+
+  <div class="filters">
+    <select id="categoryFilter" onchange="renderProducts()">
+      <option value="">All Categories</option>
+      <option>Electronics</option>
+      <option>Fashion</option>
+      <option>Home</option>
+      <option>Vehicles</option>
+      <option>Agriculture</option>
+      <option>Beauty</option>
+    </select>
+
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="">Sort Products</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="wholesale" id="wholesale">
+  <h2>🏭 Wholesale Marketplace</h2>
+  <p>Buy in bulk, connect with suppliers and request wholesale prices.</p>
+  <p>Perfect for shops, businesses and distributors.</p>
+</section>
+
+<section class="panel" id="sell">
+  <h2>Sell Your Product</h2>
+  <p style="margin-bottom:15px">
+    Add your product to Kisakye Digital Marketplace.
+  </p>
+
+  <form id="sellForm">
+    <div class="form-grid">
+      <input id="sellerProduct" placeholder="Product name" required>
+      <input id="sellerPrice" type="number" min="1" placeholder="Price in UGX" required>
+
+      <select id="sellerCategory" required>
+        <option value="">Choose category</option>
+        <option>Electronics</option>
+        <option>Fashion</option>
+        <option>Home</option>
+        <option>Vehicles</option>
+        <option>Agriculture</option>
+        <option>Beauty</option>
+      </select>
+
+      <input id="sellerLocation" placeholder="Your location" required>
+      <input id="productPhone" placeholder="WhatsApp phone number" required>
+      <input id="sellerImage" placeholder="Image URL (optional)">
+      <textarea id="sellerDescription" placeholder="Describe your product"></textarea>
+    </div>
+
+    <br>
+    <button class="primary-btn" type="submit">Publish Product</button>
+  </form>
+</section>
+
+<section class="panel" id="cart">
+  <h2>🛒 Shopping Cart</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal">Total: UGX 0</h3>
+  <br>
+  <button class="primary-btn" onclick="checkout()">Proceed to Checkout</button>
+</section>
+
+<!-- MARKETPLACE STATISTICS -->
+<section class="section-space">
+  <div class="section-title">
+    <h2>Why Shop With Kisakye?</h2>
+  </div>
+
+  <div class="marketplace-stats">
+    <div class="stat-box">
+      <h2>Easy</h2>
+      <p>Product discovery</p>
+    </div>
+    <div class="stat-box">
+      <h2>Direct</h2>
+      <p>Seller communication</p>
+    </div>
+    <div class="stat-box">
+      <h2>Bulk</h2>
+      <p>Wholesale enquiries</p>
+    </div>
+    <div class="stat-box">
+      <h2>Uganda</h2>
+      <p>Local marketplace</p>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFERS -->
+<section class="section-space" id="offers">
+  <div class="section-title">
+    <h2>🔥 Special Offers</h2>
+  </div>
+
+  <div class="offer-card">
+    <span class="offer-label">MARKETPLACE DEALS</span>
+    <h3>Discover Great Deals</h3>
+    <p>Explore products from different sellers and compare their prices.</p>
+    <button class="primary-btn"
+      onclick="document.getElementById('products').scrollIntoView()">
+      Explore Deals
+    </button>
+  </div>
+</section>
+
+<!-- WISHLIST -->
+<section class="panel section-space" id="wishlist">
+  <h2>❤️ My Wishlist</h2>
+  <p>Keep your favourite products in one place.</p>
+  <div id="wishlistItems" class="products"></div>
+</section>
+
+<!-- WHOLESALE ENQUIRY -->
+<section class="panel section-space" id="bulk">
+  <h2>🏭 Request Wholesale Prices</h2>
+  <p>Are you buying products in large quantities? Send a bulk purchase enquiry.</p>
+
+  <form id="bulkForm">
+    <div class="form-grid">
+      <input id="bulkName" placeholder="Your full name" required>
+      <input id="bulkPhone" placeholder="Your phone number" required>
+
+      <input id="bulkProduct" placeholder="Product you want to buy" required>
+      <input id="bulkQuantity" type="number" min="1"
+        placeholder="Quantity required" required>
+
+      <input id="bulkLocation" placeholder="Delivery location" required>
+      <select id="bulkType" required>
+        <option value="">Choose buyer type</option>
+        <option>Retail shop</option>
+        <option>Distributor</option>
+        <option>Business owner</option>
+        <option>Individual buyer</option>
+      </select>
+    </div>
+
+    <br>
+    <button class="primary-btn" type="submit">
+      Send Wholesale Enquiry
+    </button>
+  </form>
+</section>
+
+<!-- SELLER INFORMATION -->
+
+<!-- KISAKYE SELLER CENTRE -->
+<section class="panel section-space" id="seller-centre">
+
+  <h2>🤝 Kisakye Seller Centre</h2>
+  <p>Start your business journey with Kisakye Digital Marketplace.</p>
+  <p>This is time to change your profits and get connected to the world.</p>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <h3>📝 Seller Registration</h3>
+      <p>Create your seller profile and prepare your online shop.</p>
+      <p>then get connnected to your customers.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('seller-registration').scrollIntoView({behavior:'smooth'})">
+        Register as Seller
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>📦 My Products</h3>
+      <p>Add products, descriptions, prices and your own pictures.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">
+        Prepare Products
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>💳 Seller Subscription</h3>
+      <p>Choose a daily, weekly or monthly subscription to publish products.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('seller-subscriptions').scrollIntoView({behavior:'smooth'})">
+        View Subscription Plans
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>🛍️ My Orders</h3>
+      <p>Keep track of customer orders and enquiries.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('bulk').scrollIntoView({behavior:'smooth'})">
+        View Enquiries
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SELLER REGISTRATION -->
+<section class="panel section-space" id="seller-registration">
+
+  <h2>📝 Register as a Seller</h2>
+  <p>Enter your details to prepare your seller account.</p>
+
+  <form id="sellerRegistrationForm">
+
+    
+    <label>Full Name</label>
+    <input type="text" id="sellerName" placeholder="Enter your full name" required>
+
+    <label>Business Name</label>
+    <input type="text" id="businessName" placeholder="Enter your business name" required>
+
+    <label>Phone Number</label>
+    <input type="tel" id="sellerPhone" placeholder="Enter your phone number" required>
+
+    <label>Business Location</label>
+    <input type="text" id="sellerLocation" placeholder="e.g. Kampala" required>
+
+    <button type="submit" class="primary-btn">
+      Create Seller Profile
+    </button>
+
+  </form>
+
+  <p id="sellerRegistrationMessage"></p>
+
+</section>
+
+<!-- KISAKYE SELLER DASHBOARD -->
+<section class="panel section-space" id="seller-dashboard">
+
+  <h2>📊 My Seller Dashboard</h2>
+  <p>Welcome to your Kisakye Seller Dashboard.</p>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <h3>👤 My Business</h3>
+      <p id="dashboardSellerName">Not registered</p>
+      <p id="dashboardBusinessName">Business name will appear here.</p>
+      <p id="dashboardSellerPhone">Phone number will appear here.</p>
+      <p id="dashboardSellerLocation">Location will appear here.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>💳 Subscription Status</h3>
+      <h3 id="dashboardSubscription">Not Subscribed</h3>
+      <p id="dashboardExpiry">Choose a subscription to publish products.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('seller-subscriptions').scrollIntoView({behavior:'smooth'})">
+        Choose Subscription
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>📦 My Products</h3>
+      <p id="dashboardProductCount">Your prepared products will appear here.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('sell').scrollIntoView({behavior:'smooth'})">
+        Prepare Products
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>🛍️ My Shop</h3>
+      <p>Manage your business on Kisakye Marketplace.</p>
+      <button class="secondary-btn"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        View Marketplace
+      </button>
+    </div>
+
+  </div>
+
+  <p id="dashboardMessage">
+    Register as a seller to view your business information here.
+  </p>
+
+</section>
+
+<!-- SELLER SUBSCRIPTION PLANS -->
+<section class="panel section-space" id="seller-subscriptions">
+
+  <h2>💳 Seller Subscription Plans</h2>
+  <p>Choose a plan to publish your products on Kisakye Marketplace.</p>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <h3>Daily Plan</h3>
+      <h2>UGX 1,000</h2>
+      <p>Valid for 1 day.</p>
+      <button class="secondary-btn"
+        onclick="selectSellerPlan('Daily', 1000)">
+        Choose Daily
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>Weekly Plan</h3>
+      <h2>UGX 2,500</h2>
+      <p>Valid for 7 days.</p>
+      <button class="secondary-btn"
+        onclick="selectSellerPlan('Weekly', 2500)">
+        Choose Weekly
+      </button>
+    </div>
+
+    <div class="feature-card">
+      <h3>Monthly Plan</h3>
+      <h2>UGX 4,500</h2>
+      <p>Valid for 30 days.</p>
+      <button class="secondary-btn"
+        onclick="selectSellerPlan('Monthly', 4500)">
+        Choose Monthly
+      </button>
+    </div>
+
+  </div>
+
+  <div id="selectedSellerPlan">
+    <p>Select a subscription plan to continue.</p>
+  </div>
+
+</section>
+
+<!-- KISAKYE SELLER PAYMENT PAGE -->
+<section class="panel section-space" id="seller-payment">
+
+  <h2>💳 Pay Your Subscription</h2>
+  <p>Choose your preferred mobile money payment method.</p>
+
+  <div class="feature-card">
+    <h3>Selected Subscription</h3>
+    <h2 id="paymentPlanName">No plan selected</h2>
+    <h2 id="paymentPlanAmount">UGX 0</h2>
+    <p id="paymentPlanDuration">Choose a plan to continue.</p>
+  </div>
+
+  <form id="sellerPaymentForm">
+
+  <label>Choose Payment Method</label>
+
+  <select id="paymentMethod" required>
+    <option value="">Select payment method</option>
+    <option value="MTN Mobile Money">MTN Mobile Money</option>
+    <option value="Airtel Money">Airtel Money</option>
+  </select>
+
+  <div class="feature-card">
+    <h3>Subscription Receiving Numbers</h3>
+
+    <div>
+      <h3>MTN Mobile Money</h3>
+      <h2>0773011208</h2>
+    </div>
+
+    <hr>
+
+    <div>
+      <h3>Airtel Money</h3>
+      <h2>0745538612</h2>
+    </div>
+
+    <p>
+      MTN automatic payment requests are currently in sandbox testing.
+      Airtel payments are not yet automatically connected.
+    </p>
+  </div>
+
+  <label>Your Mobile Money Number</label>
+
+  <input
+    type="tel"
+    id="paymentPhone"
+    placeholder="Enter your mobile money number"
+    required
+  >
+
+  <button type="submit" class="primary-btn">
+    Continue to Payment
+  </button>
+
+</form>
+
+<p id="paymentMessage"></p>
+
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+<section class="panel section-space" id="reviews">
+  <h2>⭐ Customer Reviews</h2>
+  <p>Share your experience with the marketplace.</p>
+
+  <form id="reviewForm">
+    <div class="form-grid">
+      <input id="reviewName" placeholder="Your name" required>
+
+      <select id="reviewRating" required>
+        <option value="">Choose rating</option>
+        <option value="5">★★★★★ - Excellent</option>
+        <option value="4">★★★★ - Very good</option>
+        <option value="3">★★★ - Good</option>
+        <option value="2">★★ - Fair</option>
+        <option value="1">★ - Poor</option>
+      </select>
+
+      <textarea id="reviewMessage"
+        placeholder="Write your review..." required></textarea>
+    </div>
+
+    <br>
+    <button class="primary-btn" type="submit">Submit Review</button>
+  </form>
+
+  <div id="reviewList"></div>
+</section>
+
+<!-- MARKETPLACE SAFETY -->
+<section class="section-space" id="safety">
+  <div class="section-title">
+    <h2>🛡️ Shopping Safety Tips</h2>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Meet Safely</h3>
+      <p>When collecting products in person, choose a safe public location.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Check Products</h3>
+      <p>Inspect products and confirm their condition before paying.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Verify Sellers</h3>
+      <p>Ask questions and check seller details before making a purchase.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Protect Payments</h3>
+      <p>Use payment methods you trust and keep proof of every transaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="panel section-space" id="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      How can I buy a product? +
+    </button>
+    <div class="faq-answer">
+      Search for a product, add it to your cart and contact the seller
+      to arrange payment and delivery.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      How can I sell my products? +
+    </button>
+    <div class="faq-answer">
+      Use the Sell a Product form to enter your product details and publish it.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      Can I buy products in bulk? +
+    </button>
+    <div class="faq-answer">
+      Yes. Use the wholesale enquiry form to describe the product and
+      quantity you need.
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFAQ(this)">
+      Does Kisakye process online payments? +
+    </button>
+    <div class="faq-answer">
+      This demonstration does not process payments. Buyers must arrange
+      payment directly with sellers.
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER SUPPORT -->
+<section class="panel section-space" id="support">
+  <h2>📞 Customer Support</h2>
+  <p>Need assistance? Contact the marketplace team.</p>
+
+  <div class="form-grid">
+    <input id="supportName" placeholder="Your name">
+    <input id="supportPhone" placeholder="Your phone number">
+    <textarea id="supportMessage" placeholder="How can we help you?"></textarea>
+  </div>
+
+  <br>
+  <button class="primary-btn" onclick="sendSupportMessage()">
+    Contact Support on WhatsApp
+  </button>
+</section>
+
+
+<!-- KISAKYE ADMIN DASHBOARD -->
+<section class="panel section-space" id="admin-dashboard">
+
+  <h2>🔐 KISAKYE MARKETPLACE ADMIN</h2>
+  <p>Manage your marketplace from one central dashboard.</p>
+
+  <!-- LOGIN -->
+  <div class="feature-card">
+    <h3>🔑 Administrator Login</h3>
+
+    <input type="password" id="adminPassword"
+      placeholder="Enter admin password">
+
+    <button type="button" class="primary-btn"
+      onclick="adminLogin()">
+      Login
+    </button>
+
+    <p id="adminLoginMessage"></p>
+  </div>
+
+  <!-- DASHBOARD CONTENT -->
+  <div id="adminControls" style="display:none">
+
+    <div class="feature-card">
+      <h3>Dashboard Navigation</h3>
+      <div class="admin-navigation">
+        <a href="#admin-overview">📊 Overview</a>
+        <a href="#admin-products">📦 Products</a>
+        <a href="#admin-sellers">👥 Sellers</a>
+        <a href="#admin-payments">💳 Payments</a>
+        <a href="#admin-subscriptions">⭐ Subscriptions</a>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="admin-overview">
+      <h2>📊 Marketplace Overview</h2>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <h3>Total Products</h3>
+          <h2 id="adminTotalProducts">0</h2>
+        </div>
+
+        <div class="feature-card">
+          <h3>Registered Sellers</h3>
+          <h2 id="adminTotalSellers">0</h2>
+        </div>
+
+        <div class="feature-card">
+          <h3>Payment Submissions</h3>
+          <h2 id="adminTotalPayments">0</h2>
+        </div>
+
+        <div class="feature-card">
+          <h3>Pending Payments</h3>
+          <h2 id="adminPendingPayments">0</h2>
+        </div>
+
+        <div class="feature-card">
+          <h3>Approved Payments</h3>
+          <h2 id="adminApprovedPayments">0</h2>
+        </div>
+
+        <div class="feature-card">
+          <h3>Approved Revenue</h3>
+          <h2 id="adminRevenue">UGX 0</h2>
+        </div>
+
+      </div>
+
+      <button type="button" class="primary-btn"
+        onclick="refreshAdminDashboard()">
+        🔄 Refresh Dashboard
+      </button>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="admin-products">
+      <h2>📦 Product Management</h2>
+
+      <div class="feature-card">
+        <input type="text" id="adminProductSearch"
+          placeholder="Search products...">
+
+        <div id="adminProductList"></div>
+      </div>
+    </div>
+
+    <!-- SELLERS -->
+    <div id="admin-sellers">
+      <h2>👥 Seller Management</h2>
+
+      <div class="feature-card">
+        <div class="feature-card">
+  <h3>Registered Sellers</h3>
+  <p>Manage sellers registered on Kisakye Marketplace.</p>
+
+  <div id="adminSellerList">
+    <p>No registered sellers found.</p>
+  </div>
+</div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div id="admin-payments">
+      <h2>💳 Payment Management</h2>
+
+      <div class="feature-card">
+        <p>Check your MTN or Airtel account before approving a payment.</p>
+        <div id="adminPaymentList"></div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTIONS -->
+    <div id="admin-subscriptions">
+      <h2>⭐ Subscription Management</h2>
+
+      <div class="feature-card">
+        <div id="adminSubscriptionList"></div>
+      </div>
+    </div>
+
+    <button type="button" class="secondary-btn"
+      onclick="adminLogout()">
+      Logout
+    </button>
+
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <h2>KISAKYE DIGITAL MARKETPLACE</h2>
+  <p>Buy • Sell • Connect • Grow</p>
+  <p>Connecting buyers and sellers across Uganda.</p>
+  <p>© 2026 Kisakye Digital Marketplace</p>
+</footer>
+
+<script>
+const defaultProducts = [
+  {
+    id: 1,
+    name: "Smartphone Android",
+    price: 450000,
+    category: "Electronics",
+    location: "Kampala",
+    image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600",
+    phone: "256700000001",
+    description: "Quality Android smartphone."
+  },
+  {
+    id: 2,
+    name: "Modern Laptop",
+    price: 1200000,
+    category: "Electronics",
+    location: "Entebbe",
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    phone: "256700000002",
+    description: "Laptop suitable for work and study."
+  },
+  {
+    id: 3,
+    name: "Fashion Sneakers",
+    price: 85000,
+    category: "Fashion",
+    location: "Mukono",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+    phone: "256700000003",
+    description: "Comfortable everyday sneakers."
+  },
+  {
+    id: 4,
+    name: "Living Room Sofa",
+    price: 750000,
+    category: "Home",
+    location: "Kampala",
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600",
+    phone: "256700000004",
+    description: "Beautiful modern sofa."
+  },
+  {
+    id: 5,
+    name: "Ladies Handbag",
+    price: 65000,
+    category: "Fashion",
+    location: "Jinja",
+    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
+    phone: "256700000005",
+    description: "Stylish handbag."
+  },
+  {
+    id: 6,
+    name: "Agricultural Produce",
+    price: 120000,
+    category: "Agriculture",
+    location: "Mbarara",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600",
+    phone: "256700000006",
+    description: "Fresh agricultural produce."
+  },
+  {
+    id: 7,
+    name: "Car for Sale",
+    price: 25000000,
+    category: "Vehicles",
+    location: "Kampala",
+    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600",
+    phone: "256700000007",
+    description: "Vehicle available for sale."
+  },
+  {
+    id: 8,
+    name: "Beauty Products",
+    price: 55000,
+    category: "Beauty",
+    location: "Wakiso",
+    image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600",
+    phone: "256700000008",
+    description: "Beauty and personal care products."
+  }
+];
+
+let products = JSON.parse(localStorage.getItem("kisakyeProducts")) || defaultProducts;
+let cart = JSON.parse(localStorage.getItem("kisakyeCart")) || [];
+
+function saveProducts() {
+  localStorage.setItem("kisakyeProducts", JSON.stringify(products));
+}
+
+function formatPrice(price) {
+  return "UGX " + Number(price).toLocaleString("en-US");
+}
+
+function renderProducts() {
+  const list = document.getElementById("productList");
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const category = document.getElementById("categoryFilter").value;
+  const sort = document.getElementById("sortFilter").value;
+
+  let filtered = products.filter(product => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search) ||
+      product.location.toLowerCase().includes(search);
+
+    const matchesCategory = !category || product.category === category;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (sort === "low") {
+    filtered.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "high") {
+    filtered.sort((a, b) => b.price - a.price);
+  }
+
+  list.innerHTML = "";
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<p class="empty">No products found. Try another search.</p>';
+    return;
+  }
+
+  filtered.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "product";
+
+    const img = document.createElement("img");
+    img.src = product.image || "https://placehold.co/600x400?text=Product";
+    img.alt = product.name;
+    img.onerror = function() {
+      this.src = "https://placehold.co/600x400?text=Product";
+    };
+
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = formatPrice(product.price);
+
+    const location = document.createElement("p");
+    location.className = "location";
+    location.textContent = "📍 " + product.location + " • " + product.category;
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "";
+    description.style.fontSize = "13px";
+
+    const addButton = document.createElement("button");
+    addButton.textContent = "Add to Cart";
+    addButton.onclick = () => addToCart(product.id);
+
+    const contactButton = document.createElement("button");
+    contactButton.textContent = "Contact Seller";
+    contactButton.style.background = "#168447";
+    contactButton.onclick = () => contactSeller(product.id);
+
+    const favouriteButton = document.createElement("button");
+favouriteButton.className = "wishlist-button";
+favouriteButton.textContent = "♡ Add to Wishlist";
+favouriteButton.onclick = () => toggleWishlist(product.id);
+
+info.append(
+  name, price, location, description,
+  addButton, contactButton, favouriteButton
+);
+    card.append(img, info);
+    list.appendChild(card);
+  });
+}
+
+function filterCategory(category) {
+  document.getElementById("categoryFilter").value = category;
+  renderProducts();
+  document.getElementById("products").scrollIntoView();
+}
+
+function addToCart(id) {
+  const product = products.find(item => item.id === id);
+  if (!product) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  alert(product.name + " added to your cart!");
+}
+
+function saveCart() {
+  localStorage.setItem("kisakyeCart", JSON.stringify(cart));
+  document.getElementById("cartCount").textContent =
+    cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  renderCart();
+}
+
+function renderCart() {
+  const cartItems = document.getElementById("cartItems");
+  const totalElement = document.getElementById("cartTotal");
+
+  cartItems.innerHTML = "";
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = '<p class="empty">Your cart is empty.</p>';
+  }
+
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const details = document.createElement("div");
+    details.textContent =
+      item.name + " × " + item.quantity + " — " + formatPrice(subtotal);
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.style.color = "red";
+    removeButton.style.border = "none";
+    removeButton.style.background = "transparent";
+    removeButton.style.cursor = "pointer";
+    removeButton.onclick = () => removeFromCart(item.id);
+
+    row.append(details, removeButton);
+    cartItems.appendChild(row);
+  });
+
+  totalElement.textContent = "Total: " + formatPrice(total);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+}
+
+function showCart() {
+  document.getElementById("cart").scrollIntoView();
+}
+</script>
+<script>
+document.getElementById("sellForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("sellerProduct").value.trim();
+  const price = Number(document.getElementById("sellerPrice").value);
+  const category = document.getElementById("sellerCategory").value;
+  const location = document.getElementById("sellerLocation").value.trim();
+  const phone = document.getElementById("productPhone").value.trim();
+  const image = document.getElementById("sellerImage").value.trim();
+  const description = document.getElementById("sellerDescription").value.trim();
+
+  if (!name || price <= 0 || !category || !location || !phone) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  const newProduct = {
+    id: Date.now(),
+    name: name,
+    price: price,
+    category: category,
+    location: location,
+    phone: phone,
+    image: image || "https://placehold.co/600x400?text=Your+Product",
+    description: description
+  };
+
+  products.unshift(newProduct);
+  saveProducts();
+  renderProducts();
+
+  this.reset();
+
+  alert("Your product has been published successfully!");
+  document.getElementById("products").scrollIntoView();
+});
+
+function contactSeller(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product) return;
+
+  let phone = String(product.phone || "").replace(/\D/g, "");
+
+  if (phone.startsWith("0")) {
+    phone = "256" + phone.substring(1);
+  }
+
+  const message = "Hello, I found your product '" +
+    product.name + "' on Kisakye Digital Marketplace. Is it still available?";
+
+  const whatsappURL =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+  if (!phone) {
+    alert("The seller has not provided a WhatsApp number.");
+    return;
+  }
+
+  window.open(whatsappURL, "_blank");
+}
+
+function checkout() {
+  if (cart.length === 0) {
+    alert("Your shopping cart is empty.");
+    return;
+  }
+
+  let message = "Hello, I want to order these products from Kisakye Marketplace:\n\n";
+  let total = 0;
+
+  cart.forEach(item => {
+    message += item.name + " x " + item.quantity +
+      " = " + formatPrice(item.price * item.quantity) + "\n";
+
+    total += item.price * item.quantity;
+  });
+
+  message += "\nTotal: " + formatPrice(total);
+  message += "\nPlease guide me on how to complete my order.";
+
+  const whatsappURL =
+    "https://wa.me/?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+}
+
+document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+// Load products and shopping cart when the website opens.
+renderProducts();
+saveCart();
+
+/* =================================
+   KISAKYE MARKETPLACE - PART 6
+================================= */
+
+// WISHLIST
+let wishlist = JSON.parse(
+  localStorage.getItem("kisakyeWishlist") || "[]"
+);
+
+function saveWishlist() {
+  localStorage.setItem("kisakyeWishlist", JSON.stringify(wishlist));
+  renderWishlist();
+}
+
+function toggleWishlist(id) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(item => item !== id);
+  } else {
+    wishlist.push(id);
+  }
+
+  saveWishlist();
+}
+
+function renderWishlist() {
+  const container = document.getElementById("wishlistItems");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const saved = products.filter(product =>
+    wishlist.includes(product.id)
+  );
+
+  if (saved.length === 0) {
+    container.textContent = "Your wishlist is empty.";
+    return;
+  }
+
+  saved.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "feature-card";
+
+    const title = document.createElement("h3");
+    title.textContent = product.name;
+
+    const price = document.createElement("p");
+    price.textContent = formatPrice(product.price);
+
+    const remove = document.createElement("button");
+    remove.className = "secondary-btn";
+    remove.textContent = "Remove";
+    remove.onclick = () => toggleWishlist(product.id);
+
+    const add = document.createElement("button");
+    add.className = "secondary-btn";
+    add.textContent = "Add to Cart";
+    add.onclick = () => addToCart(product.id);
+
+    card.append(title, price, remove, add);
+    container.appendChild(card);
+  });
+}
+
+// WHOLESALE ENQUIRY
+const bulkForm = document.getElementById("bulkForm");
+
+if (bulkForm) {
+  bulkForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("bulkName").value.trim();
+    const phone = document.getElementById("bulkPhone").value.trim();
+    const product = document.getElementById("bulkProduct").value.trim();
+    const quantity = document.getElementById("bulkQuantity").value;
+    const location = document.getElementById("bulkLocation").value.trim();
+    const type = document.getElementById("bulkType").value;
+
+    const message =
+      "KISAKYE WHOLESALE ENQUIRY\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Product: " + product + "\n" +
+      "Quantity: " + quantity + "\n" +
+      "Location: " + location + "\n" +
+      "Buyer type: " + type;
+
+    window.open(
+      "https://wa.me/?text=" + encodeURIComponent(message),
+      "_blank"
+    );
+  });
+}
+
+// CUSTOMER REVIEWS
+let reviews = JSON.parse(
+  localStorage.getItem("kisakyeReviews") || "[]"
+);
+
+function renderReviews() {
+  const container = document.getElementById("reviewList");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  reviews.forEach(review => {
+    const item = document.createElement("div");
+    item.className = "review";
+
+    const name = document.createElement("strong");
+    name.textContent = review.name;
+
+    const stars = document.createElement("div");
+    stars.className = "review-stars";
+    stars.textContent =
+      "★".repeat(review.rating) +
+      "☆".repeat(5 - review.rating);
+
+    const message = document.createElement("p");
+    message.textContent = review.message;
+
+    item.append(name, stars, message);
+    container.appendChild(item);
+  });
+}
+
+const reviewForm = document.getElementById("reviewForm");
+
+if (reviewForm) {
+  reviewForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("reviewName").value.trim();
+    const rating = Number(document.getElementById("reviewRating").value);
+    const message = document.getElementById("reviewMessage").value.trim();
+
+    if (!name || !rating || !message) {
+      alert("Please complete all review fields.");
+      return;
+    }
+
+    reviews.unshift({ name, rating, message });
+
+    localStorage.setItem("kisakyeReviews", JSON.stringify(reviews));
+
+    renderReviews();
+    this.reset();
+
+    alert("Thank you for your review!");
+  });
+}
+
+// FAQ
+function toggleFAQ(button) {
+  button.parentElement.classList.toggle("open");
+}
+
+// CUSTOMER SUPPORT
+function sendSupportMessage() {
+  const name = document.getElementById("supportName").value.trim();
+  const phone = document.getElementById("supportPhone").value.trim();
+  const message = document.getElementById("supportMessage").value.trim();
+
+  if (!name || !phone || !message) {
+    alert("Please complete all support fields.");
+    return;
+  }
+
+  const text =
+    "KISAKYE CUSTOMER SUPPORT\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Message: " + message;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+}
+
+// START ADDITIONAL FEATURES
+renderWishlist();
+renderReviews();
+
+/* =====================================
+   KISAKYE MARKETPLACE
+   SELLER REGISTRATION SYSTEM
+===================================== */
+
+
+/* =====================================
+   KISAKYE SELLER REGISTRATION - FIX
+===================================== */
+
+(function () {
+
+  const sellerForm = document.getElementById(
+    "sellerRegistrationForm"
+  );
+
+  if (!sellerForm) return;
+
+  sellerForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+    // Read fields directly from this form
+    const fullName = sellerForm.querySelector("#sellerName").value.trim();
+    const businessName = sellerForm.querySelector("#businessName").value.trim();
+    const phone = sellerForm.querySelector("#sellerPhone").value.trim();
+    const location = sellerForm.querySelector("#sellerLocation").value.trim();
+
+    if (!fullName || !businessName || !phone || !location) {
+      alert("Please fill in all four seller details.");
+      return;
+    }
+
+    const seller = {
+      id: Date.now(),
+      fullName: fullName,
+      businessName: businessName,
+      phone: phone,
+      location: location,
+      registeredAt: new Date().toISOString(),
+      subscription: "None",
+      subscriptionStatus: "Not subscribed"
+    };
+
+    try {
+
+      localStorage.setItem(
+        "kisakyeSellerProfile",
+        JSON.stringify(seller)
+      );
+
+      const message = sellerForm.parentElement.querySelector(
+        "#sellerRegistrationMessage"
+      );
+
+      if (message) {
+        message.textContent =
+          "Registration successful! Your seller profile has been saved.";
+
+        message.style.color = "green";
+        message.style.fontWeight = "bold";
+      }
+
+      sellerForm.reset();
+
+    } catch (error) {
+
+      alert("Unable to save your seller profile. Please try again.");
+
+      console.error(error);
+
+    }
+
+    // Check that all fields are filled
+    if (
+      !seller.fullName ||
+      !seller.businessName ||
+      !seller.phone ||
+      !seller.location
+    ) {
+      alert("Please fill in all seller details.");
+      return;
+    }
+
+    try {
+
+      // Save seller profile in browser storage
+      localStorage.setItem(
+        "kisakyeSellerProfile",
+        JSON.stringify(seller)
+      );
+
+      // Show success message
+      const message = document.getElementById(
+        "sellerRegistrationMessage"
+      );
+
+      message.textContent =
+        "Registration successful! Your seller profile has been saved. You can now prepare your products and choose a subscription.";
+
+      message.style.color = "green";
+      message.style.fontWeight = "bold";
+
+      // Clear the form
+      sellerForm.reset();
+
+    } catch (error) {
+
+      alert("Unable to save your seller profile. Please try again.");
+
+    }
+
+  });
+
+})();
+
+/* =====================================
+   KISAKYE SELLER DASHBOARD
+===================================== */
+
+function renderSellerDashboard() {
+
+  const sellerData = localStorage.getItem("kisakyeSellerProfile");
+
+  const message = document.getElementById("dashboardMessage");
+
+  if (!sellerData) {
+    if (message) {
+      message.textContent =
+        "Please register as a seller to access your dashboard.";
+    }
+    return;
+  }
+
+  const seller = JSON.parse(sellerData);
+
+  document.getElementById("dashboardSellerName").textContent =
+    "Seller: " + seller.fullName;
+
+  document.getElementById("dashboardBusinessName").textContent =
+    "Business: " + seller.businessName;
+
+  document.getElementById("dashboardSellerPhone").textContent =
+    "Phone: " + seller.phone;
+
+  document.getElementById("dashboardSellerLocation").textContent =
+    "Location: " + seller.location;
+
+  document.getElementById("dashboardSubscription").textContent =
+    seller.subscription || "Not Subscribed";
+
+  document.getElementById("dashboardExpiry").textContent =
+    seller.subscriptionExpiry
+      ? "Expires: " + new Date(seller.subscriptionExpiry).toLocaleDateString()
+      : "No active subscription";
+
+  document.getElementById("dashboardProductCount").textContent =
+    "Your products are managed in the product section.";
+
+  if (message) {
+    message.textContent =
+      "Your seller profile is ready. Choose a subscription to publish products.";
+    message.style.color = "green";
+  }
+}
+
+// Display seller information when the page opens
+renderSellerDashboard();
+
+// Refresh dashboard after seller registration
+const dashboardRegistrationForm =
+  document.getElementById("sellerRegistrationForm");
+
+if (dashboardRegistrationForm) {
+  dashboardRegistrationForm.addEventListener("submit", function () {
+    renderSellerDashboard();
+  });
+}
+
+/* =====================================
+   KISAKYE SELLER SUBSCRIPTION SELECTION
+===================================== */
+
+
+function selectSellerPlan(plan, amount) {
+
+  const seller = JSON.parse(
+    localStorage.getItem("kisakyeSellerProfile") || "null"
+  );
+
+  const display = document.getElementById("selectedSellerPlan");
+
+  if (!seller) {
+    display.textContent =
+      "Please register as a seller before choosing a subscription.";
+    return;
+  }
+
+  let days = 1;
+
+  if (plan === "Weekly") days = 7;
+  if (plan === "Monthly") days = 30;
+
+  const selectedPlan = {
+    plan: plan,
+    amount: amount,
+    days: days,
+    status: "Payment pending",
+    selectedAt: new Date().toISOString()
+  };
+
+  localStorage.setItem(
+    "kisakyePendingSubscription",
+    JSON.stringify(selectedPlan)
+  );
+
+  display.innerHTML = `
+    <div class="feature-card">
+      <h3>Selected Subscription</h3>
+      <h2>${plan} Plan</h2>
+      <h2>UGX ${amount.toLocaleString()}</h2>
+      <p>Validity: ${days} day(s)</p>
+      <p>Payment status: Pending</p>
+      <button class="primary-btn"
+        onclick="document.getElementById('seller-payment').scrollIntoView({behavior:'smooth'})">
+        Continue to Payment
+      </button>
+    </div>
+  `;
+
+  document.getElementById("paymentPlanName").textContent =
+    plan + " Plan";
+
+  document.getElementById("paymentPlanAmount").textContent =
+    "UGX " + amount.toLocaleString();
+
+  document.getElementById("paymentPlanDuration").textContent =
+    "Valid for " + days + " day(s)";
+}
+
+
+/* =====================================
+   KISAKYE PAYMENT FORM
+===================================== */
+
+
+/* =====================================
+   KISAKYE MANUAL PAYMENT SUBMISSION
+===================================== */
+
+
+/* =====================================
+   KISAKYE MANUAL PAYMENT SUBMISSION
+===================================== */
+
+
+
+
+const sellerPaymentForm =
+  document.getElementById("sellerPaymentForm");
+
+if (sellerPaymentForm) {
+  sellerPaymentForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const selectedPlan = JSON.parse(
+      localStorage.getItem("kisakyePendingSubscription") || "null"
+    );
+
+    const method = document.getElementById("paymentMethod").value;
+    const phone = document.getElementById("paymentPhone").value.trim();
+    const message = document.getElementById("paymentMessage");
+
+    const plans = {
+      daily: { amount: 1000, days: 1 },
+      weekly: { amount: 2500, days: 7 },
+      monthly: { amount: 4500, days: 30 }
+    };
+
+    if (!selectedPlan) {
+      message.textContent = "Please select a subscription plan first.";
+      return;
+    }
+
+    if (!method || !phone) {
+      message.textContent = "Please select a network and enter your phone number.";
+      return;
+    }
+
+    const plan = String(selectedPlan.plan).toLowerCase();
+    const planDetails = plans[plan];
+
+    if (!planDetails) {
+      message.textContent = "Invalid subscription plan.";
+      return;
+    }
+
+    if (Number(selectedPlan.amount) !== planDetails.amount) {
+      message.textContent = "Subscription amount does not match the selected plan.";
+      return;
+    }
+
+    let payerNumber = phone.replace(/\s+/g, "");
+
+    if (/^0\d{9}$/.test(payerNumber)) {
+      payerNumber = "+256" + payerNumber.slice(1);
+    } else if (/^256\d{9}$/.test(payerNumber)) {
+      payerNumber = "+" + payerNumber;
+    }
+
+    if (!/^\+256\d{9}$/.test(payerNumber)) {
+      message.textContent =
+        "Please enter a valid Ugandan mobile money number.";
+      return;
+    }
+
+    message.style.color = "#2563eb";
+    message.textContent = "Sending payment request through Morzepay...";
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/morzepay/request-payment",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            payerNumber: payerNumber,
+            plan: plan
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Payment request failed.");
+      }
+
+      localStorage.setItem(
+        "kisakyePendingMorzepayPayment",
+        JSON.stringify({
+          transactionId: result.transactionId,
+          plan: plan,
+          amount: planDetails.amount,
+          days: planDetails.days,
+          phone: payerNumber,
+          status: "PENDING",
+          createdAt: new Date().toISOString()
+        })
+      );
+
+      message.style.color = "#b45309";
+      message.textContent =
+        "Payment request sent. Please check your phone and follow the official mobile money prompt.";
+
+      for (let attempt = 1; attempt <= 24; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 5000));
+
+        const statusResponse = await fetch(
+          "http://localhost:5000/api/morzepay/payment-status/" +
+          encodeURIComponent(result.transactionId)
+        );
+
+        const paymentStatus = await statusResponse.json();
+
+        if (!statusResponse.ok || !paymentStatus.success) {
+          throw new Error(
+            paymentStatus.message || "Could not check payment status."
+          );
+        }
+
+        const status = String(paymentStatus.status).toLowerCase();
+
+        if (status === "success") {
+          if (
+            String(paymentStatus.currency).toUpperCase() !== "UGX" ||
+            Number(paymentStatus.amount) !== planDetails.amount
+          ) {
+            throw new Error(
+              "Payment details do not match the selected subscription."
+            );
+          }
+
+          const seller = JSON.parse(
+            localStorage.getItem("kisakyeSellerProfile") || "null"
+          );
+
+          if (!seller) {
+            message.textContent =
+              "Payment confirmed, but seller profile was not found.";
+            return;
+          }
+
+          const activationDate = new Date();
+          const expiryDate = new Date(activationDate);
+
+          expiryDate.setDate(
+            expiryDate.getDate() + planDetails.days
+          );
+
+          seller.subscription = {
+            plan: plan,
+            status: "active",
+            activatedAt: activationDate.toISOString(),
+            expiresAt: expiryDate.toISOString(),
+            paymentReference: result.transactionId
+          };
+
+          localStorage.setItem(
+            "kisakyeSellerProfile",
+            JSON.stringify(seller)
+          );
+
+          const pendingPayment = JSON.parse(
+            localStorage.getItem("kisakyePendingMorzepayPayment") || "null"
+          );
+
+          if (pendingPayment) {
+            pendingPayment.status = "SUCCESSFUL";
+            pendingPayment.confirmedAt = activationDate.toISOString();
+
+            localStorage.setItem(
+              "kisakyePendingMorzepayPayment",
+              JSON.stringify(pendingPayment)
+            );
+          }
+
+          localStorage.removeItem("kisakyePendingSubscription");
+
+          message.style.color = "#16a34a";
+          message.textContent =
+            "Sandbox payment confirmed! Your subscription has been activated on this browser.";
+
+          if (typeof renderSellerDashboard === "function") {
+            renderSellerDashboard();
+          }
+
+          return;
+        }
+
+        if (
+          status === "failed" ||
+          status === "cancelled" ||
+          status === "rejected"
+        ) {
+          message.style.color = "#dc2626";
+          message.textContent =
+            "Payment was not successful. Please try again.";
+          return;
+        }
+
+        message.style.color = "#b45309";
+        message.textContent =
+          "Waiting for payment confirmation (" +
+          attempt + "/24)...";
+      }
+
+      message.textContent =
+        "Payment is still pending. Please check again later.";
+
+    } catch (error) {
+      message.style.color = "#dc2626";
+      message.textContent = error.message;
+    }
+  });
+}
+
+/* =====================================
+   KISAKYE ADMIN DASHBOARD SYSTEM
+===================================== */
+
+function updateAdminStats() {
+  const seller = JSON.parse(
+    localStorage.getItem("kisakyeSellerProfile") || "null"
+  );
+
+  const payment = JSON.parse(
+    localStorage.getItem("kisakyePaymentSubmission") || "null"
+  );
+
+  document.getElementById("adminTotalProducts").textContent =
+    products.length;
+
+  document.getElementById("adminTotalSellers").textContent =
+    seller ? 1 : 0;
+
+  document.getElementById("adminTotalPayments").textContent =
+    payment ? 1 : 0;
+
+  document.getElementById("adminPendingPayments").textContent =
+    payment && payment.status === "Awaiting manual verification" ? 1 : 0;
+}
+
+function adminLogin() {
+  const password =
+    document.getElementById("adminPassword").value;
+
+  const message =
+    document.getElementById("adminLoginMessage");
+
+  if (password === "1234") {
+    document.getElementById("adminControls").style.display = "block";
+
+    message.textContent = "Welcome, Administrator!";
+    message.style.color = "green";
+
+    renderAdminProducts();
+    renderAdminPayments();
+
+  } else {
+    message.textContent = "Incorrect password. Try again.";
+    message.style.color = "red";
+  }
+}
+
+// DISPLAY PRODUCTS
+function renderAdminProducts() {
+  const container =
+    document.getElementById("adminProductList");
+
+  container.innerHTML = "";
+
+  if (products.length === 0) {
+    container.textContent = "No products available.";
+    return;
+  }
+
+  products.forEach(product => {
+    const item = document.createElement("div");
+    item.className = "cart-item";
+
+    const details = document.createElement("div");
+    details.textContent =
+      product.name + " - " + formatPrice(product.price);
+
+    const button = document.createElement("button");
+    button.textContent = "Delete";
+    button.style.color = "red";
+
+    button.onclick = function() {
+      if (confirm("Are you sure you want to delete this product?")) {
+        products = products.filter(
+          p => p.id !== product.id
+        );
+
+        saveProducts();
+        renderProducts();
+        renderAdminProducts();
+        updateAdminStats();
+      }
+    };
+
+    item.append(details, button);
+    container.appendChild(item);
+  });
+}
+
+// DISPLAY SUBSCRIPTION PAYMENTS
+function renderAdminPayments() {
+  const container =
+    document.getElementById("adminPaymentList");
+
+  container.innerHTML = "";
+
+  const payment = JSON.parse(
+    localStorage.getItem("kisakyePaymentSubmission") || "null"
+  );
+
+  if (!payment) {
+    container.textContent = "No payment submissions yet.";
+    return;
+  }
+
+  const details = document.createElement("div");
+  details.className = "feature-card";
+
+  const information = document.createElement("p");
+
+  information.textContent =
+    "Plan: " + payment.plan +
+    " | Amount: UGX " + payment.amount.toLocaleString() +
+    " | Network: " + payment.paymentMethod +
+    " | Phone: " + payment.customerPhone +
+    " | Transaction: " + payment.transactionID +
+    " | Status: " + payment.status;
+
+  details.appendChild(information);
+
+  if (payment.status === "Awaiting manual verification") {
+
+    const approve = document.createElement("button");
+    approve.type = "button";
+    approve.textContent = "Approve Payment";
+
+    approve.onclick = function() {
+      approveSellerPayment();
+    };
+
+    const reject = document.createElement("button");
+    reject.type = "button";
+    reject.textContent = "Reject Payment";
+
+    reject.onclick = function() {
+      rejectSellerPayment();
+    };
+
+    details.append(approve, reject);
+  }
+
+  container.appendChild(details);
+}
+
+// APPROVE PAYMENT AFTER CHECKING TRANSACTION
+function approveSellerPayment() {
+  const payment = JSON.parse(
+    localStorage.getItem("kisakyePaymentSubmission") || "null"
+  );
+
+  if (!payment ||
+      payment.status !== "Awaiting manual verification") {
+    alert("No pending payment is available.");
+    return;
+  }
+
+  if (!confirm("Have you confirmed receiving this payment?")) {
+    return;
+  }
+
+  const seller = JSON.parse(
+    localStorage.getItem("kisakyeSellerProfile") || "null"
+  );
+
+  if (!seller) {
+    alert("No registered seller profile was found.");
+    return;
+  }
+
+  const days = Number(payment.days) || 1;
+
+  const expiry = new Date();
+  expiry.setDate(expiry.getDate() + days);
+
+  seller.subscription = payment.plan;
+  seller.subscriptionStatus = "Active";
+  seller.subscriptionExpiry = expiry.toISOString();
+
+  payment.status = "Approved";
+  payment.approvedAt = new Date().toISOString();
+
+  localStorage.setItem(
+    "kisakyeSellerProfile",
+    JSON.stringify(seller)
+  );
+
+  localStorage.setItem(
+    "kisakyePaymentSubmission",
+    JSON.stringify(payment)
+  );
+
+  updateAdminStats();
+  renderAdminPayments();
+  renderSellerDashboard();
+
+  alert("Payment approved and seller subscription activated!");
+}
+
+// REJECT PAYMENT
+function rejectSellerPayment() {
+  const payment = JSON.parse(
+    localStorage.getItem("kisakyePaymentSubmission") || "null"
+  );
+
+  if (!payment ||
+      payment.status !== "Awaiting manual verification") {
+    alert("No pending payment is available.");
+    return;
+  }
+
+  if (!confirm("Are you sure you want to reject this payment?")) {
+    return;
+  }
+
+  payment.status = "Rejected";
+
+  localStorage.setItem(
+    "kisakyePaymentSubmission",
+    JSON.stringify(payment)
+  );
+
+  updateAdminStats();
+  renderAdminPayments();
+
+  alert("Payment rejected.");
+}
+
+// UPDATE DASHBOARD STATISTICS
+updateAdminStats();
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

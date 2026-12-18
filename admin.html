@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Kisakye Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Kisakye Marketplace</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Shop</a>
+        <a href="seller.html">Sellers</a>
+        <a href="orders.html">Orders</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <h2>Admin Dashboard</h2>
+    <p>Manage your Kisakye Marketplace from one place.</p>
+
+    <!-- ADMIN LOGIN -->
+    <section class="admin-card">
+        <h3>Admin Login</h3>
+        <input type="password" id="adminPassword"
+               placeholder="Enter admin password">
+        <button type="button" onclick="adminLogin()">Login</button>
+        <p id="adminLoginMessage"></p>
+    </section>
+
+    <!-- ADMIN CONTROLS -->
+    <div id="adminControls" style="display:none;">
+        <aside class="admin-sidebar">
+    <h3>ADMIN MENU</h3>
+    <a href="#adminDashboard">📊 Dashboard</a>
+    <a href="#customerManagement">👥 Customers</a>
+    <a href="#productManagement">📦 Products</a>
+    <a href="#sellerManagement">👥 Sellers</a>
+    <a href="#paymentManagement">💳 Payments</a>
+    <a href="#subscriptionManagement">👑 Subscriptions</a>
+    <a href="#orderManagement">🛍️ Orders</a>
+    <a href="#salesReports">📈 Sales Reports</a>
+</aside>
+
+<aside class="admin-sidebar">
+    <h3>ADMIN MENU</h3>
+    <a href="#adminDashboard">📊 Dashboard</a>
+    <a href="#customerManagement">👥 Customers</a>
+    <a href="#productManagement">📦 Products</a>
+    <a href="#sellerManagement">👥 Sellers</a>
+    <a href="#paymentManagement">💳 Payments</a>
+    <a href="#subscriptionManagement">👑 Subscriptions</a>
+    <a href="#orderManagement">🛍️ Orders</a>
+    <a href="#salesReports">📈 Sales Reports</a>
+</aside>
+
+
+        <h3>Marketplace Statistics</h3>
+
+        <section class="admin-dashboard" id="adminDashboard">
+
+            <div class="admin-card">
+                <h3>Total Products</h3>
+                <p id="adminTotalProducts">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Sellers</h3>
+                <p id="adminTotalSellers">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Payments</h3>
+                <p id="adminTotalPayments">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Pending Payments</h3>
+                <p id="adminPendingPayments">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Approved Payments</h3>
+                <p id="adminApprovedPayments">0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Revenue</h3>
+                <p id="adminRevenue">UGX 0</p>
+            </div>
+
+            <div class="admin-card">
+                <h3>Total Orders</h3>
+                <p id="adminTotalOrders">0</p>
+            </div>
+
+        </section>
+
+        <!-- PRODUCT MANAGEMENT -->
+        <section class="admin-section" id="productManagement">
+            <h3>Product Management</h3>
+            <input type="text" id="adminProductSearch"
+                   placeholder="Search products...">
+            <div id="adminProductList"></div>
+        </section>
+
+        <!-- CUSTOMER MANAGEMENT -->
+<section class="admin-section" id="customerManagement">
+    <h3>👥 Customer Management</h3>
+
+    <div class="admin-dashboard">
+        <div class="admin-card">
+            <h3>Total Customers</h3>
+            <p id="adminTotalCustomers">0</p>
+        </div>
+    </div>
+
+    <div id="adminCustomerList">
+        <p>Customer information will appear here.</p>
+    </div>
+</section>
+
+<!-- ORDER MANAGEMENT -->
+<section class="admin-section" id="orderManagement">
+    <h3>🛍️ Order Management</h3>
+
+    <div class="admin-dashboard">
+        <div class="admin-card">
+            <h3>Total Orders</h3>
+            <p id="adminOrdersTotal">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Pending Orders</h3>
+            <p id="adminOrdersPending">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Completed Orders</h3>
+            <p id="adminOrdersCompleted">0</p>
+        </div>
+    </div>
+
+    <input
+    type="text"
+    id="adminOrderSearch"
+    placeholder="Search orders by customer name, phone or order number..."
+>
+    <div id="adminOrderList">
+        <p>Customer orders will appear here.</p>
+    </div>
+</section>
+
+<!-- SALES REPORTS -->
+<section class="admin-section" id="salesReports">
+    <h3>📈 Sales Reports</h3>
+
+    <div class="admin-dashboard">
+        <div class="admin-card">
+            <h3>Total Revenue</h3>
+            <p id="salesTotalRevenue">UGX 0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Today's Sales</h3>
+            <p id="salesToday">UGX 0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Weekly Sales</h3>
+            <p id="salesWeekly">UGX 0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Monthly Sales</h3>
+            <p id="salesMonthly">UGX 0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Completed Orders</h3>
+            <p id="salesCompletedOrders">0</p>
+        </div>
+    </div>
+
+    <h3>Sales History</h3>
+    <div id="salesHistory">
+        <p>Sales records will appear here.</p>
+    </div>
+</section>
+
+
+        <!-- SELLER MANAGEMENT -->
+        <section class="admin-section" id="sellerManagement">
+            <h3>Seller Management</h3>
+            <div id="adminSellerList">
+    <p>Seller management is loading...</p>
+</div>
+        </section>
+
+        <!-- PAYMENT MANAGEMENT -->
+        <section class="admin-section" id="paymentManagement">
+            <h3>Payment Management</h3>
+            <p>Review payments and confirm that money has reached your receiving account before approving.</p>
+            <div id="adminPaymentList"></div>
+        </section>
+
+        <!-- SUBSCRIPTION MANAGEMENT -->
+        <section class="admin-section" id="subscriptionManagement">
+            <h3>Subscription Management</h3>
+            <div id="adminSubscriptionList"></div>
+        </section>
+
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
