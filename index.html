@@ -2101,19 +2101,42 @@ if (sellerPaymentForm) {
       return;
     }
 
-    let payerNumber = phone.replace(/[\s-]/g, "");
+    // Normalize and validate Ugandan mobile money number
+let payerNumber = phone.replace(/[\s\-()]/g, "");
 
-    if (/^0\d{9}$/.test(payerNumber)) {
-      payerNumber = "+256" + payerNumber.slice(1);
-    } else if (/^256\d{9}$/.test(payerNumber)) {
-      payerNumber = "+" + payerNumber;
-    }
+if (payerNumber.startsWith("0")) {
+  payerNumber = "+256" + payerNumber.substring(1);
+} else if (payerNumber.startsWith("256")) {
+  payerNumber = "+" + payerNumber;
+}
 
-    if (!/^\+256\d{9}$/.test(payerNumber)) {
-      message.textContent =
-        "Please enter a valid Ugandan mobile money number.";
-      return;
-    }
+const ugandaNumberPattern = /^\+256[0-9]{9}$/;
+
+if (!ugandaNumberPattern.test(payerNumber)) {
+  message.style.color = "red";
+  message.textContent =
+    "Enter a valid Uganda MTN or Airtel number, e.g. 0772123456 or 0752123456.";
+  return;
+}
+
+// Check selected mobile network
+const localNumber = "0" + payerNumber.substring(4);
+
+const mtnPrefixes = ["076", "077", "078", "079", "039"];
+const airtelPrefixes = ["070", "074", "075"];
+
+const isMTN = mtnPrefixes.some(prefix => localNumber.startsWith(prefix));
+const isAirtel = airtelPrefixes.some(prefix => localNumber.startsWith(prefix));
+
+if (
+  (method === "MTN Mobile Money" && !isMTN) ||
+  (method === "Airtel Money" && !isAirtel)
+) {
+  message.style.color = "red";
+  message.textContent =
+    "The number does not match the selected mobile money network.";
+  return;
+}
 
     message.style.color = "#2563eb";
     message.textContent =
