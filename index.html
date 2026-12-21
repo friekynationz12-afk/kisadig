@@ -2121,7 +2121,7 @@ if (sellerPaymentForm) {
 
     try {
       const response = await fetch(
-        "https://6b2710ce814550b9ae06c7f2--kisakye-payments.netlify.app/.netlify/functions/ssentezo/api/ssentezo/request-payment",
+        "https://kisakye-payments.friekynationz12.workers.dev/api/ssentezo/request-payment",
         {
           method: "POST",
           headers: {
@@ -2164,7 +2164,7 @@ if (sellerPaymentForm) {
         await new Promise(resolve => setTimeout(resolve, 5000));
 
         const statusResponse = await fetch(
-          "https://6b2710ce814550b9ae06c7f2--kisakye-payments.netlify.app/.netlify/functions/ssentezo/api/ssentezo/payment-status/" +
+          "https://kisakye-payments.friekynationz12.workers.dev/api/ssentezo/payment-status/" +
           encodeURIComponent(result.externalReference)
         );
 
@@ -2461,4 +2461,5 @@ updateAdminStats();
 
 </body>
 </html>
+
 
