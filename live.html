@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Shopping | Kisakye Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .live-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .live-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .live-header h2 {
+            color: #4936b5;
+            font-size: 30px;
+        }
+
+        .live-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .live-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+        }
+
+        .live-screen {
+            background: #17152c;
+            color: white;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .live-screen video {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+        }
+
+        .live-details {
+            padding: 18px;
+        }
+
+        .live-details h3 {
+            margin-top: 0;
+            color: #211b60;
+        }
+
+        .live-badge {
+            display: inline-block;
+            background: #e53935;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .live-btn {
+            display: inline-block;
+            background: #4936b5;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .live-btn:hover {
+            background: #211b60;
+        }
+
+        .start-live-box {
+            background: #f1efff;
+            padding: 22px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .start-live-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        @media(max-width: 600px) {
+            .live-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Kisakye Marketplace</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="admin.html">Admin</a>
+        <a href="live.html">Live Shopping</a>
+    </nav>
+</header>
+
+<main class="live-container">
+
+    <div class="live-header">
+        <h2>🔴 Kisakye Live Shopping</h2>
+        <p>Watch sellers showcase their products live!</p>
+    </div>
+
+    <section class="start-live-box">
+        <h2>🎥 Start Your Live Shopping</h2>
+        <p>Enter your live session details.</p>
+
+        <input type="text" id="liveSellerName"
+               placeholder="Seller or shop name">
+
+        <input type="text" id="liveTitle"
+               placeholder="What are you showcasing?">
+
+        <button class="live-btn" onclick="startLive()">
+            Start Live
+        </button>
+
+        <p id="liveMessage"></p>
+    </section>
+
+    <h2>🔴 Live Sellers</h2>
+
+    <div class="live-grid" id="liveSessions">
+        <p>No live sessions available yet.</p>
+    </div>
+
+</main>
+
+<script src="live.js"></script>
+
+</body>
+</html>
